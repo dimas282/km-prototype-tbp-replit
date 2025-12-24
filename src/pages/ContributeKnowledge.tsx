@@ -267,6 +267,55 @@ const ContributeKnowledge = () => {
                 )}
               </div>
 
+              {/* Tag Level 1 - Document Type */}
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Label>{text.tagLevel1}</Label>
+                  <Badge variant="destructive" className="text-xs">{text.required}</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground">{text.tagLevel1Desc}</p>
+                <Select value={tagLevel1} onValueChange={setTagLevel1}>
+                  <SelectTrigger className={errors.tagLevel1 ? 'border-destructive' : ''}>
+                    <SelectValue placeholder="Select document type..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {tagLevel1Options.map(opt => (
+                      <SelectItem key={opt.id} value={opt.id}>
+                        {language === 'id' ? opt.name : opt.nameEn}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {errors.tagLevel1 && (
+                  <p className="text-sm text-destructive flex items-center gap-1">
+                    <AlertCircle className="w-4 h-4" /> {errors.tagLevel1}
+                  </p>
+                )}
+              </div>
+
+              {/* Tag Level 2 - Priority Topics (Optional) */}
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Label>{text.tagLevel2}</Label>
+                  <Badge variant="secondary" className="text-xs">{text.optional}</Badge>
+                </div>
+                <p className="text-sm text-muted-foreground">{text.tagLevel2Desc}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {tagLevel2Options.map(opt => (
+                    <div key={opt.id} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={opt.id}
+                        checked={tagLevel2.includes(opt.id)}
+                        onCheckedChange={checked => handleTagLevel2Change(opt.id, checked as boolean)}
+                      />
+                      <label htmlFor={opt.id} className="text-sm cursor-pointer">
+                        {language === 'id' ? opt.name : opt.nameEn}
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* Specific Knowledge Topic (Based on selected Knowledge Topic) */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
@@ -329,55 +378,6 @@ const ContributeKnowledge = () => {
                     ))}
                   </div>
                 )}
-              </div>
-
-              {/* Tag Level 1 - Document Type */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Label>{text.tagLevel1}</Label>
-                  <Badge variant="destructive" className="text-xs">{text.required}</Badge>
-                </div>
-                <p className="text-sm text-muted-foreground">{text.tagLevel1Desc}</p>
-                <Select value={tagLevel1} onValueChange={setTagLevel1}>
-                  <SelectTrigger className={errors.tagLevel1 ? 'border-destructive' : ''}>
-                    <SelectValue placeholder="Select document type..." />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {tagLevel1Options.map(opt => (
-                      <SelectItem key={opt.id} value={opt.id}>
-                        {language === 'id' ? opt.name : opt.nameEn}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.tagLevel1 && (
-                  <p className="text-sm text-destructive flex items-center gap-1">
-                    <AlertCircle className="w-4 h-4" /> {errors.tagLevel1}
-                  </p>
-                )}
-              </div>
-
-              {/* Tag Level 2 - Priority Topics (Optional) */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Label>{text.tagLevel2}</Label>
-                  <Badge variant="secondary" className="text-xs">{text.optional}</Badge>
-                </div>
-                <p className="text-sm text-muted-foreground">{text.tagLevel2Desc}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {tagLevel2Options.map(opt => (
-                    <div key={opt.id} className="flex items-center space-x-2">
-                      <Checkbox
-                        id={opt.id}
-                        checked={tagLevel2.includes(opt.id)}
-                        onCheckedChange={checked => handleTagLevel2Change(opt.id, checked as boolean)}
-                      />
-                      <label htmlFor={opt.id} className="text-sm cursor-pointer">
-                        {language === 'id' ? opt.name : opt.nameEn}
-                      </label>
-                    </div>
-                  ))}
-                </div>
               </div>
             </CardContent>
           </Card>
